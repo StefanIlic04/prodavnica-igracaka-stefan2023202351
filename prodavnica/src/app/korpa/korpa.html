@@ -1,0 +1,40 @@
+<div style="background: white; padding: 30px; border-radius: 10px;">
+  <h2 style="color: #e64a19; border-bottom: 2px solid #ffcc80; padding-bottom: 10px;">Moja Korpa</h2>
+
+  <p *ngIf="!podaci.ulogovanKorisnik" style="color: red; font-weight: bold;">Moraš da se uloguješ da bi video korpu.</p>
+
+  <div *ngIf="podaci.ulogovanKorisnik">
+    <p *ngIf="podaci.korpa.length === 0" style="font-size: 18px; color: #8d6e63;">Korpa je prazna!</p>
+
+    <div *ngFor="let stavka of podaci.korpa; let i = index" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ffe0b2; padding: 15px 0;">
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <img [src]="stavka.slika" style="width: 60px; height: 60px; border-radius: 5px; object-fit: cover;">
+        <div>
+          <h3 style="margin: 0; color: #4e342e;">{{ stavka.naziv }}</h3>
+          <p style="margin: 0; color: #8d6e63;">Količina: <b>{{stavka.kolicina}}</b> kom</p>
+        </div>
+      </div>
+      
+      <div style="text-align: right;">
+        <h3 style="margin: 0; color: #e64a19;">{{ stavka.cena * stavka.kolicina }} RSD</h3>
+        <button mat-button color="warn" (click)="ukloni(i)">Obriši</button>
+      </div>
+    </div>
+
+    <div *ngIf="podaci.korpa.length > 0" style="margin-top: 30px; background: #fffaf0; padding: 20px; border-radius: 10px; text-align: right;">
+      <h2 style="color: #4e342e;">Ukupno: {{ podaci.izracunajUkupnuCenu() }} RSD</h2>
+      <button *ngIf="!prikaziFormuPlacanja" mat-flat-button style="background: #4caf50; color: white; padding: 10px 40px; font-size: 18px;" (click)="zapocniPlacanje()">Idi na plaćanje</button>
+    </div>
+
+    <div *ngIf="prikaziFormuPlacanja" style="margin-top: 20px; border: 2px dashed #4caf50; padding: 20px; border-radius: 10px; background: #f1f8e9;">
+      <h3 style="color: #2e7d32; margin-top: 0;">Unesi podatke sa kartice (Fora)</h3>
+      <input type="text" [(ngModel)]="brojKartice" placeholder="Broj kartice (xxxx-xxxx-xxxx-xxxx)" style="display: block; width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 5px;">
+      <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+        <input type="text" [(ngModel)]="datumIsteka" placeholder="MM/GG" style="flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+        <input type="text" [(ngModel)]="ccv" placeholder="CCV" style="flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+      </div>
+      <button mat-flat-button style="background: #2e7d32; color: white; width: 100%; padding: 10px;" (click)="plati()">Završi kupovinu</button>
+    </div>
+
+  </div>
+</div>

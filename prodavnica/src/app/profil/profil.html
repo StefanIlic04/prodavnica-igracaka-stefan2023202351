@@ -1,0 +1,23 @@
+<div *ngIf="podaci.ulogovanKorisnik" style="background: white; padding: 30px; border-radius: 10px;">
+  <h1 style="color: #4e342e;">Profil: {{podaci.ulogovanKorisnik.ime}}</h1>
+  <p>Email: {{podaci.ulogovanKorisnik.email}}</p>
+
+  <hr style="margin: 30px 0; border: 0; border-top: 1px solid #eee;">
+
+  <h3 style="color: #e64a19;">Promena lozinke</h3>
+  <div style="display: flex; gap: 10px; max-width: 400px; margin-bottom: 30px;">
+    <input type="password" [(ngModel)]="staraLozinka" placeholder="Stara..." style="padding: 10px; border: 1px solid #ccc; flex: 1;">
+    <input type="password" [(ngModel)]="novaLozinka" placeholder="Nova..." style="padding: 10px; border: 1px solid #ccc; flex: 1;">
+    <button mat-stroked-button color="primary" (click)="promeniLozinku()">Promeni</button>
+  </div>
+
+  <hr style="margin: 30px 0; border: 0; border-top: 1px solid #eee;">
+
+  <h2 style="color: #4e342e;">Možda vam se dopadne:</h2>
+  <div style="display: flex; gap: 15px;">
+    <div *ngFor="let p of preporuke" style="border: 1px solid #ccc; border-radius: 10px; padding: 10px; text-align: center; width: 150px;">
+      <img [src]="p.slika" style="width: 100%; height: 100px; object-fit: cover; border-radius: 5px;">
+      <p style="font-size: 13px; font-weight: bold; margin: 5px 0;">{{p.naziv}}</p>
+    </div>
+  </div>
+</div>

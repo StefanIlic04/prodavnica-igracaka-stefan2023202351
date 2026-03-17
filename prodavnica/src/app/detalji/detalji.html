@@ -1,0 +1,27 @@
+<div *ngIf="igracka" style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); display: flex; gap: 30px; flex-wrap: wrap;">
+  
+  <img [src]="igracka.slika" style="width: 100%; max-width: 400px; border-radius: 10px; object-fit: cover;">
+  
+  <div style="flex: 1; min-width: 300px;">
+    <h1 style="color: #e64a19; margin-top: 0;">{{igracka.naziv}}</h1>
+    <p style="font-size: 18px; color: #5d4037; font-style: italic;">{{igracka.opis}}</p>
+    
+    <div style="background: #fffaf0; padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+      <p><b>Kategorija:</b> {{igracka.tip}}</p>
+      <p><b>Preporučen uzrast:</b> {{igracka.uzrast}}</p>
+      <p><b>Ciljna grupa:</b> {{igracka.ciljnaGrupa}}</p>
+    </div>
+
+    <h2 style="color: #4e342e;">Cena: {{igracka.cena}} RSD</h2>
+    <button mat-flat-button style="background-color: #e64a19; color: white; padding: 10px 30px; font-size: 16px; margin-bottom: 30px;" (click)="dodaj()">Dodaj u korpu</button>
+
+    <h3 style="color: #5d4037; border-bottom: 2px solid #ffcc80; padding-bottom: 5px;">Recenzije roditelja:</h3>
+    <div *ngIf="igracka.recenzije.length === 0" style="color: #8d6e63;">Još uvek nema recenzija.</div>
+    
+    <div *ngFor="let rec of igracka.recenzije" style="background: #fafafa; padding: 15px; margin-bottom: 10px; border-left: 5px solid #ffb74d;">
+      <strong>{{rec.korisnik}}</strong> (Ocena: {{rec.ocena}}/5)
+      <p style="margin: 5px 0 0 0; font-style: italic;">"{{rec.tekst}}"</p>
+    </div>
+  </div>
+</div>
+

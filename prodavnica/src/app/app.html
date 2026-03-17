@@ -1,0 +1,39 @@
+<div style="min-height: 100vh; background-color: #fdf6e3; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+
+  <mat-toolbar style="display: flex; justify-content: space-between; background-color: #ffcc80; padding: 10px 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); height: auto;">
+    
+    <div style="display: flex; align-items: center; cursor: pointer;" routerLink="/katalog">
+      <div style="display: flex; flex-direction: column; line-height: 1.2;">
+        <span style="font-size: 28px; font-weight: 900; letter-spacing: 1px;">
+          <span style="color: #5d4037;">GAMES</span><span style="color: #e64a19;">MAX</span>
+        </span>
+        <span style="font-size: 13px; color: #6d4c41; font-weight: bold;">Svet igračaka</span>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <button mat-button routerLink="/katalog" style="font-weight: bold; color: #4e342e;">Katalog</button>
+      <button mat-button routerLink="/o-nama" style="font-weight: bold; color: #4e342e;">O Nama</button>
+      
+      <button mat-button routerLink="/korpa" style="font-weight: bold; color: #4e342e;">
+        Korpa
+        <span *ngIf="podaci.korpa.length > 0" style="background-color: #e64a19; color: white; border-radius: 50%; padding: 2px 8px; font-size: 13px; margin-left: 5px;">
+          {{podaci.korpa.length}}
+        </span>
+      </button>
+      
+      <button *ngIf="!podaci.ulogovanKorisnik" mat-flat-button routerLink="/prijava" style="background-color: #e64a19; color: white; border-radius: 20px;">Prijava</button>
+      <button *ngIf="!podaci.ulogovanKorisnik" mat-stroked-button routerLink="/registracija" style="border-color: #e64a19; color: #e64a19; border-radius: 20px;">Registracija</button>
+      
+      <div *ngIf="podaci.ulogovanKorisnik" style="display: flex; align-items: center; margin-left: 10px; border-left: 2px solid #ffb74d; padding-left: 15px;">
+        <button mat-button routerLink="/profil" style="color: #e64a19; font-weight: bold;">Moj Profil</button>
+        <button mat-button (click)="podaci.odjaviSe()" style="color: #5d4037; font-weight: bold;">Odjavi se</button>
+      </div>
+    </div>
+  </mat-toolbar>
+
+  <div style="padding: 40px 20px; max-width: 1200px; margin: 0 auto;">
+    <router-outlet></router-outlet>
+  </div>
+
+</div>

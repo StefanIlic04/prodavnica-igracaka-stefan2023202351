@@ -1,0 +1,48 @@
+<div style="background-color: #fffaf0; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); margin-bottom: 30px; display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; align-items: flex-end;">
+  
+  <div style="display: flex; flex-direction: column;">
+    <label style="font-weight: bold; color: #5d4037; margin-bottom: 5px;">Naziv:</label>
+    <input type="text" [(ngModel)]="pretragaNaziv" (ngModelChange)="filtriraj()" placeholder="Kucaj ime..." style="padding: 10px; border: 1px solid #ffcc80; border-radius: 5px; width: 200px; outline: none;">
+  </div>
+
+  <div style="display: flex; flex-direction: column;">
+    <label style="font-weight: bold; color: #5d4037; margin-bottom: 5px;">Uzrast:</label>
+    <select [(ngModel)]="pretragaUzrast" (ngModelChange)="filtriraj()" style="padding: 10px; border: 1px solid #ffcc80; border-radius: 5px; width: 120px;">
+      <option value="">Svi uzrasti</option>
+      <option value="0+">0+</option>
+      <option value="1+">1+</option>
+      <option value="2+">2+</option>
+      <option value="3+">3+</option>
+      <option value="4+">4+</option>
+      <option value="5+">5+</option>
+      <option value="6+">6+</option>
+    </select>
+  </div>
+
+  <div style="display: flex; flex-direction: column;">
+    <label style="font-weight: bold; color: #5d4037; margin-bottom: 5px;">Pol:</label>
+    <select [(ngModel)]="pretragaCiljnaGrupa" (ngModelChange)="filtriraj()" style="padding: 10px; border: 1px solid #ffcc80; border-radius: 5px; width: 120px;">
+      <option value="">Svi</option>
+      <option value="decak">Dečaci</option>
+      <option value="devojcica">Devojčice</option>
+      </select>
+  </div>
+
+  <button mat-stroked-button color="warn" (click)="resetujFiltere()" style="height: 40px;">Resetuj</button>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
+  
+  <mat-card *ngFor="let igracka of prikazaneIgracke" style="border-radius: 15px; cursor: pointer; border: 1px solid #ffe0b2;" (click)="otvoriDetalje(igracka.id)">
+    <img mat-card-image [src]="igracka.slika" style="height: 200px; object-fit: cover;">
+    <mat-card-content style="padding: 15px; text-align: center;">
+      <h3 style="color: #e64a19; margin-bottom: 5px;">{{igracka.naziv}}</h3>
+      <div style="font-size: 13px; color: #8d6e63;">Tip: {{igracka.tip}} | Uzrast: {{igracka.uzrast}}</div>
+      <div style="margin-top: 10px;"><strong style="font-size: 18px; color: #4e342e;">{{igracka.cena}} RSD</strong></div>
+    </mat-card-content>
+  </mat-card>
+
+  <div *ngIf="prikazaneIgracke.length === 0" style="grid-column: 1 / -1; text-align: center; padding: 40px; color: #8d6e63; font-size: 18px;">
+    Nema rezultata za ovu pretragu.
+  </div>
+</div>

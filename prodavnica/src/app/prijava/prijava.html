@@ -1,0 +1,27 @@
+<div style="display: flex; justify-content: center; align-items: center; padding-top: 40px;">
+  
+  <div style="background-color: white; padding: 40px 50px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); width: 100%; max-width: 400px; border-top: 5px solid #e64a19;">
+    
+    <h2 style="margin-top: 0; color: #4e342e; font-size: 28px; font-weight: 800; text-align: center;">Prijava</h2>
+    <p style="color: #8d6e63; margin-bottom: 30px; font-size: 15px; text-align: center;">Dobrodošli nazad u GamesMax!</p>
+
+    <div style="margin-bottom: 20px;">
+      <label style="display: block; font-weight: 600; margin-bottom: 8px; color: #5d4037;">Email adresa</label>
+      <input type="email" [(ngModel)]="email" placeholder="Unesite vaš email..." style="width: 100%; padding: 12px; border: 1px solid #ffcc80; border-radius: 6px; box-sizing: border-box; font-size: 15px; outline: none; background-color: #fffaf0;">
+    </div>
+
+    <div style="margin-bottom: 30px;">
+      <label style="display: block; font-weight: 600; margin-bottom: 8px; color: #5d4037;">Lozinka</label>
+      <input type="password" [(ngModel)]="lozinka" placeholder="Unesite vašu lozinku..." style="width: 100%; padding: 12px; border: 1px solid #ffcc80; border-radius: 6px; box-sizing: border-box; font-size: 15px; outline: none; background-color: #fffaf0;">
+    </div>
+
+    <button (click)="prijaviSe()" style="width: 100%; background-color: #e64a19; color: white; border: none; padding: 15px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; text-transform: uppercase; letter-spacing: 1px;">
+      Prijavi se
+    </button>
+    
+    <p style="text-align: center; margin-top: 20px; font-size: 14px; color: #5d4037;">
+      Nemaš nalog? <a routerLink="/registracija" style="color: #e64a19; font-weight: bold; text-decoration: none;">Registruj se ovde</a>
+    </p>
+
+  </div>
+</div>
