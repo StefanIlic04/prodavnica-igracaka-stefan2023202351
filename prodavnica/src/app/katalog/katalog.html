@@ -25,7 +25,7 @@
       <option value="">Svi</option>
       <option value="decak">Dečaci</option>
       <option value="devojcica">Devojčice</option>
-      </select>
+    </select>
   </div>
 
   <button mat-stroked-button color="warn" (click)="resetujFiltere()" style="height: 40px;">Resetuj</button>
@@ -34,10 +34,15 @@
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
   
   <mat-card *ngFor="let igracka of prikazaneIgracke" style="border-radius: 15px; cursor: pointer; border: 1px solid #ffe0b2;" (click)="otvoriDetalje(igracka.id)">
-    <img mat-card-image [src]="igracka.slika" style="height: 200px; object-fit: cover;">
+    <img mat-card-image [src]="igracka.slikaUrl" style="height: 200px; object-fit: cover;">
+    
     <mat-card-content style="padding: 15px; text-align: center;">
       <h3 style="color: #e64a19; margin-bottom: 5px;">{{igracka.naziv}}</h3>
-      <div style="font-size: 13px; color: #8d6e63;">Tip: {{igracka.tip}} | Uzrast: {{igracka.uzrast}}</div>
+      
+      <div style="font-size: 13px; color: #8d6e63;">
+        Kategorija: {{igracka.kategorija?.naziv || 'Igračka'}} <span *ngIf="igracka.uzrast">| Uzrast: {{igracka.uzrast}}</span>
+      </div>
+      
       <div style="margin-top: 10px;"><strong style="font-size: 18px; color: #4e342e;">{{igracka.cena}} RSD</strong></div>
     </mat-card-content>
   </mat-card>

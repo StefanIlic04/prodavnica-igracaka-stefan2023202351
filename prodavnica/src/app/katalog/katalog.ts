@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { Igracka } from '../modeli/tipovi';
-import { PodaciService } from '../servisi/podaci.service';
 import { Router } from '@angular/router';
+import { ProizvodService } from '../services/proizvod.service';
 
 @Component({
   selector: 'app-katalog',
@@ -9,25 +8,38 @@ import { Router } from '@angular/router';
   standalone: false
 })
 export class KatalogComponent implements OnInit {
-  sveIgracke: Igracka[] = [];
-  prikazaneIgracke: Igracka[] = [];
+  // Menjamo tip u any[] da nam filteri za uzrast i grupu ne bi pravili greške
+  sveIgracke: any[] = [];
+  prikazaneIgracke: any[] = [];
   
   pretragaNaziv: string = '';
   pretragaUzrast: string = '';
   pretragaCiljnaGrupa: string = '';
 
-  constructor(public podaci: PodaciService, private router: Router) {}
+  // Izbacili smo PodaciService i ubacili ProizvodService
+  constructor(private proizvodService: ProizvodService, private router: Router) {}
 
   ngOnInit() {
-    this.sveIgracke = this.podaci.sveIgracke;
-    this.prikazaneIgracke = this.sveIgracke;
+    // Pozivamo naš bekend da nam izvuče prave igračke iz baze podataka
+    this.proizvodService.getProizvodi().subscribe({
+      next: (podaci) => {
+        this.sveIgracke = podaci;
+        this.prikazaneIgracke = podaci;
+      },
+      error: (greska) => {
+        console.error('Greska pri ucitavanju igracaka sa bekenda:', greska);
+      }
+    });
   }
 
   filtriraj() {
     this.prikazaneIgracke = this.sveIgracke.filter(igracka => {
       const nazivOK = igracka.naziv.toLowerCase().includes(this.pretragaNaziv.toLowerCase());
-      const uzrastOK = this.pretragaUzrast === '' || igracka.uzrast === this.pretragaUzrast;
-      const grupaOK = this.pretragaCiljnaGrupa === '' || igracka.ciljnaGrupa === this.pretragaCiljnaGrupa;
+      
+      // Dodajemo zastitu (igracka.uzrast && ...) jer novi proizvodi iz baze nemaju ova polja, pa da kôd ne pukne
+      const uzrastOK = this.pretragaUzrast === '' || (igracka.uzrast && igracka.uzrast === this.pretragaUzrast);
+      const grupaOK = this.pretragaCiljnaGrupa === '' || (igracka.ciljnaGrupa && igracka.ciljnaGrupa === this.pretragaCiljnaGrupa);
+      
       return nazivOK && uzrastOK && grupaOK;
     });
   }

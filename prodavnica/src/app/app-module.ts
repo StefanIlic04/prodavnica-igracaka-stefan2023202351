@@ -1,3 +1,4 @@
+import { HttpClientModule } from '@angular/common/http';
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule } from '@angular/forms';
@@ -28,6 +29,7 @@ import { DetaljiComponent } from './detalji/detalji';
     ProfilComponent,
     ONamaComponent,
     DetaljiComponent
+    
   ],
   imports: [
     BrowserModule,
@@ -36,7 +38,8 @@ import { DetaljiComponent } from './detalji/detalji';
     MatToolbarModule,
     MatButtonModule,
     MatCardModule,
-    MatIconModule
+    MatIconModule,
+    HttpClientModule
   ],
   providers: [],
   bootstrap: [AppComponent]
